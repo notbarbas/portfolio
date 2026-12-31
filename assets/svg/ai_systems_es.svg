@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440">
+<rect width="1200" height="440" fill="#FFFFFF"/>
+<text x="38" y="38" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="1.6" fill="#666666">01  ·  PIPELINE 3D PARAMÉTRICO E IMPULSADO POR IA</text>
+<line x1="382.0" y1="120.0" x2="428.0" y2="120.0" stroke="#4A4A4A" stroke-width="1.05"/>
+<polyline points="420.0,116.0 426.0,120.0 420.0,124.0" fill="none" stroke="#1A1A1A" stroke-width="1.05"/>
+<line x1="772.0" y1="120.0" x2="818.0" y2="120.0" stroke="#4A4A4A" stroke-width="1.05"/>
+<polyline points="810.0,116.0 816.0,120.0 810.0,124.0" fill="none" stroke="#1A1A1A" stroke-width="1.05"/>
+<rect x="38.0" y="56" width="344" height="128" rx="2" fill="#FFFFFF" stroke="#3A3A3A" stroke-width="0.9"/>
+<rect x="56.0" y="92.0" width="56" height="56" fill="#FFFFFF" stroke="#DCDCD8" stroke-width="0.8"/>
+<polygon points="84.0,104 98.0,112 98.0,128 84.0,136 70.0,128 70.0,112" fill="none" stroke="#1E1E1E" stroke-width="0.9"/>
+<line x1="84.0" y1="104" x2="84.0" y2="136" stroke="#888888" stroke-width="0.6" stroke-dasharray="2,2"/>
+<polyline points="70.0,112 84.0,120 98.0,112" fill="none" stroke="#1E1E1E" stroke-width="0.85"/>
+<line x1="84.0" y1="120" x2="84.0" y2="136" stroke="#1E1E1E" stroke-width="0.85"/>
+<circle cx="131.0" cy="90" r="2.8" fill="#1A1A1A"/>
+<text x="140.0" y="94" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="1.0" fill="#888888">01</text>
+<text x="128.0" y="117" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="12.5" font-weight="600" letter-spacing="0.6" fill="#111111">WIREFRAME / CAD</text>
+<text x="128.0" y="140" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="9.4" fill="#666666">Geometría arquitectónica, BIM y base paramétrica</text>
+<rect x="428.0" y="56" width="344" height="128" rx="2" fill="#FAF7F4" stroke="#1A1A1A" stroke-width="1.25"/>
+<rect x="446.0" y="92.0" width="56" height="56" fill="#FFFFFF" stroke="#DCDCD8" stroke-width="0.8"/>
+<line x1="460.0" y1="120" x2="488.0" y2="110" stroke="#4A4A4A" stroke-width="0.9"/>
+<line x1="460.0" y1="120" x2="488.0" y2="130" stroke="#4A4A4A" stroke-width="0.9"/>
+<circle cx="460.0" cy="120" r="4.5" fill="#C86D51" stroke="#1E1E1E" stroke-width="0.8"/>
+<circle cx="488.0" cy="110" r="4" fill="#FFFFFF" stroke="#1E1E1E" stroke-width="0.9"/>
+<circle cx="488.0" cy="130" r="4" fill="#FFFFFF" stroke="#1E1E1E" stroke-width="0.9"/>
+<circle cx="521.0" cy="90" r="2.8" fill="#C86D51"/>
+<text x="530.0" y="94" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="1.0" fill="#888888">02</text>
+<text x="518.0" y="117" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="12.5" font-weight="600" letter-spacing="0.6" fill="#111111">BLENDER + PYTHON + MCP</text>
+<text x="518.0" y="140" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="9.4" fill="#666666">Ensamblaje automatizado, luz y control por IA</text>
+<rect x="818.0" y="56" width="344" height="128" rx="2" fill="#FFFFFF" stroke="#3A3A3A" stroke-width="0.9"/>
+<rect x="836.0" y="92.0" width="56" height="56" fill="#FFFFFF" stroke="#DCDCD8" stroke-width="0.8"/>
+<polygon points="864.0,104 878.0,112 864.0,120 850.0,112" fill="#F3F2EE" stroke="#1E1E1E" stroke-width="0.85"/>
+<polygon points="850.0,112 864.0,120 864.0,136 850.0,128" fill="#E2DDD5" stroke="#1E1E1E" stroke-width="0.85"/>
+<polygon points="878.0,112 864.0,120 864.0,136 878.0,128" fill="#CFC8BE" stroke="#1E1E1E" stroke-width="0.85"/>
+<circle cx="911.0" cy="90" r="2.8" fill="#1A1A1A"/>
+<text x="920.0" y="94" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="1.0" fill="#888888">03</text>
+<text x="908.0" y="117" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="12.5" font-weight="600" letter-spacing="0.6" fill="#111111">RENDER FOTORREALISTA</text>
+<text x="908.0" y="140" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="9.4" fill="#666666">Salida editorial de luz natural y materialidad</text>
+<line x1="38" y1="220" x2="1162" y2="220" stroke="#E4E4E0" stroke-width="1"/>
+<text x="38" y="256" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="1.6" fill="#666666">02  ·  ARQUITECTURA DE ASISTENTE IA DE ESCRITORIO</text>
+<rect x="38.0" y="288.0" width="212" height="92" rx="2" fill="#FFFFFF" stroke="#3A3A3A" stroke-width="0.9"/>
+<circle cx="54.0" cy="310.0" r="2.8" fill="#1A1A1A"/>
+<text x="64.0" y="314.0" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="1.0" fill="#888888">01</text>
+<text x="52.0" y="338.0" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.6" fill="#111111">ATAJO GLOBAL</text>
+<text x="52.0" y="360.0" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="10" fill="#666666">Activación inmediata</text>
+<line x1="250.0" y1="334.0" x2="294.0" y2="334.0" stroke="#4A4A4A" stroke-width="1.0"/>
+<polyline points="287.0,330.5 292.0,334.0 287.0,337.5" fill="none" stroke="#1A1A1A" stroke-width="1.0"/>
+<rect x="294.0" y="288.0" width="212" height="92" rx="2" fill="#FFFFFF" stroke="#3A3A3A" stroke-width="0.9"/>
+<circle cx="310.0" cy="310.0" r="2.8" fill="#1A1A1A"/>
+<text x="320.0" y="314.0" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="1.0" fill="#888888">02</text>
+<text x="308.0" y="338.0" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.6" fill="#111111">CAPTURA DE PANTALLA</text>
+<text x="308.0" y="360.0" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="10" fill="#666666">Contexto visual activo</text>
+<line x1="506.0" y1="334.0" x2="550.0" y2="334.0" stroke="#4A4A4A" stroke-width="1.0"/>
+<polyline points="543.0,330.5 548.0,334.0 543.0,337.5" fill="none" stroke="#1A1A1A" stroke-width="1.0"/>
+<rect x="550.0" y="288.0" width="212" height="92" rx="2" fill="#FAF7F4" stroke="#1A1A1A" stroke-width="1.25"/>
+<circle cx="566.0" cy="310.0" r="2.8" fill="#C86D51"/>
+<text x="576.0" y="314.0" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="1.0" fill="#888888">03</text>
+<text x="564.0" y="338.0" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.6" fill="#111111">LLM MULTIMODAL</text>
+<text x="564.0" y="360.0" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="10" fill="#666666">Visión y razonamiento</text>
+<path d="M 762.0 334.0 C 802.0 334.0, 802.0 301.0, 842.0 301.0" fill="none" stroke="#4A4A4A" stroke-width="1.0"/>
+<polyline points="835.0,297.5 840.0,301.0 835.0,304.5" fill="none" stroke="#1A1A1A" stroke-width="1.0"/>
+<path d="M 762.0 334.0 C 802.0 334.0, 802.0 379.0, 842.0 379.0" fill="none" stroke="#4A4A4A" stroke-width="1.0"/>
+<polyline points="835.0,375.5 840.0,379.0 835.0,382.5" fill="none" stroke="#1A1A1A" stroke-width="1.0"/>
+<rect x="842.0" y="270.0" width="320" height="62" rx="2" fill="#FFFFFF" stroke="#3A3A3A" stroke-width="0.9"/>
+<circle cx="858.0" cy="292.0" r="2.6" fill="#1A1A1A"/>
+<text x="868.0" y="296.0" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="#111111">04  RESPUESTA DIRECTA</text>
+<text x="868.0" y="316.0" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="10" fill="#666666">Overlay en pantalla</text>
+<rect x="842.0" y="348.0" width="320" height="62" rx="2" fill="#FFFFFF" stroke="#3A3A3A" stroke-width="0.9"/>
+<circle cx="858.0" cy="370.0" r="2.6" fill="#C86D51"/>
+<text x="868.0" y="374.0" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="#111111">05  AGENTE EN 2º PLANO</text>
+<text x="868.0" y="394.0" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="10" fill="#666666">Ejecución autónoma</text>
+</svg>

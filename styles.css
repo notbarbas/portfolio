@@ -1,0 +1,1966 @@
+/* ==========================================================================
+   JOAQUÍN NALIVAIKO — ARCHITECTURAL & AI PORTFOLIO (2026)
+   Swiss Monograph Design System · 420mm × 210mm Double-Page Square Spreads
+   ========================================================================== */
+
+:root {
+  --studio-bg: #EFEFEF;
+  --cover-bg: #F2F2F2;
+  --paper: #FFFFFF;
+  --ink: #111111;
+  --body: #444444;
+  --meta: #777777;
+  --hairline: #E2E2E2;
+  --hairline-soft: #EDEDED;
+  --tint: #F7F7F6;
+  --font-sans: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--studio-bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+body {
+  background: var(--studio-bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   FLOATING WEB NAVIGATION BAR & CONTENTS DRAWER (HIDDEN IN PRINT)
+   ========================================================================== */
+
+.web-nav {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(17, 17, 17, 0.1);
+  border-radius: 999px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+  font-size: 12px;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.web-nav__brand {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  padding: 5px 9px;
+  border-radius: 999px;
+  transition: background 0.15s ease;
+}
+
+.web-nav__brand:hover {
+  background: rgba(17, 17, 17, 0.05);
+}
+
+.web-nav__sep {
+  width: 1px;
+  height: 14px;
+  background: var(--hairline);
+}
+
+.web-nav__indicator {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--meta);
+  padding: 0 6px;
+  min-width: 64px;
+  text-align: center;
+}
+
+.web-nav__btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--body);
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.web-nav__btn:hover {
+  background: rgba(17, 17, 17, 0.06);
+  color: var(--ink);
+}
+
+.web-nav__btn--primary {
+  background: var(--ink);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.web-nav__btn--primary:hover {
+  background: #2C2C2C;
+  color: #FFFFFF;
+}
+
+.web-nav__lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 2px;
+}
+
+.web-nav__lang a {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--meta);
+  padding: 5px 6px;
+  border-radius: 999px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.web-nav__lang a.is-active {
+  color: var(--ink);
+  font-weight: 700;
+  background: rgba(17, 17, 17, 0.06);
+}
+
+.web-nav__lang a:hover:not(.is-active) {
+  color: var(--ink);
+}
+
+/* Contents Drawer */
+.toc-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 17, 17, 0.28);
+  backdrop-filter: blur(2px);
+  z-index: 140;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.toc-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.toc-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(360px, 88vw);
+  background: #FFFFFF;
+  z-index: 150;
+  padding: 28px 28px 32px;
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.12);
+  transform: translateX(100%);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+}
+
+.toc-drawer.is-open {
+  transform: translateX(0);
+}
+
+.toc-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.toc-drawer__title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.toc-drawer__close {
+  appearance: none;
+  border: 1px solid var(--hairline);
+  background: #FFFFFF;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+}
+
+.toc-drawer__close:hover {
+  background: var(--tint);
+}
+
+.toc-drawer__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.toc-drawer__link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 9px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+  transition: background 0.15s ease;
+}
+
+.toc-drawer__link:hover {
+  background: var(--tint);
+}
+
+.toc-drawer__pages {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.toc-drawer__footer {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--meta);
+}
+
+.toc-drawer__footer a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   PORTFOLIO STAGE & SPREAD GEOMETRY (420mm × 210mm · 2:1)
+   Uses CSS Container Queries (cqw) for 1:1 Web-to-Print proportion fidelity.
+   1cqw = 4.2mm in print = 12.4px at 1240px web width.
+   ========================================================================== */
+
+.portfolio-stage {
+  padding: 74px 0 80px;
+}
+
+.spread {
+  position: relative;
+  width: min(1240px, 95vw);
+  aspect-ratio: 2 / 1;
+  margin: 0 auto 44px;
+  background: var(--paper);
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.09), 0 2px 8px rgba(0, 0, 0, 0.04);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  container-type: inline-size;
+  scroll-margin-top: 72px;
+}
+
+.spread:last-of-type {
+  margin-bottom: 0;
+}
+
+/* Subtle center gutter crease on interior spreads */
+.spread::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  background: linear-gradient(
+    90deg,
+    transparent 48.2%,
+    rgba(0, 0, 0, 0.032) 49.6%,
+    rgba(0, 0, 0, 0.068) 50%,
+    rgba(0, 0, 0, 0.022) 50.6%,
+    transparent 52%
+  );
+}
+
+/* ==========================================================================
+   SPREAD 00 — COVER PLATE (BEHANCE MODULE 0)
+   Centered 184mm × 184mm pure-white book cover on #EAEAEA matte studio surface
+   ========================================================================== */
+
+.spread--cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cover-bg);
+}
+
+.spread--cover::after {
+  display: none;
+}
+
+/* Cover face: every offset below is a % of the face, measured on the reference cover */
+@font-face {
+  font-family: "Cover Grotesk";
+  src: url("./assets/fonts/cover-grotesk.woff2") format("woff2");
+  font-display: block;
+}
+
+.cover-plate {
+  position: relative;
+  width: 43.8cqw;
+  height: 43.8cqw;
+  flex-shrink: 0;
+  container-type: inline-size;
+  background: #E9E9E9;
+  color: #151515;
+  box-shadow: 0 0 0 1px #DCDCDC, 0 1.1cqw 3.0cqw rgba(0, 0, 0, 0.09), 0 0.2cqw 0.6cqw rgba(0, 0, 0, 0.04);
+}
+
+/* Hinge crease beside the spine (solid borders: a gradient this thin is dropped from the PDF) */
+.cover-plate::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 2.55%;
+  width: 0.46%;
+  border-left: 0.16cqw solid #F3F3F3;
+  border-right: 0.18cqw solid #D5D5D5;
+}
+
+.cover-plate__title {
+  position: absolute;
+  left: 4.4%;
+  top: 4.563%;
+  width: 73.13%;
+  line-height: 0;
+}
+
+.cover-plate__title svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cover-plate__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.cover-plate__meta {
+  position: absolute;
+  right: 5.26%;
+  top: 4.03%;
+  font-family: "Cover Grotesk", "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 2.74cqw;
+  font-weight: 400;
+  line-height: 1.227;
+  letter-spacing: -0.01em;
+  -webkit-text-stroke: 0.012em currentColor;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* In PDF the stroke is written as a second copy of the text, so copy/search doubles it */
+@media print {
+  .cover-plate__meta {
+    -webkit-text-stroke: 0;
+  }
+}
+
+.cover-plate__hero {
+  position: absolute;
+  left: 4.4%;
+  top: 20.88%;
+  width: 90.34%;
+  height: 74.49%;
+  overflow: hidden;
+  background: #F4F4F2;
+}
+
+/* "Portafolio" is longer: same width, so a lower title and a slightly taller photo */
+.cover-plate--es .cover-plate__hero {
+  top: 19.13%;
+  height: 76.24%;
+}
+
+.cover-plate__hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+}
+
+/* ==========================================================================
+   PAGE STRUCTURE & RUNNING FOOTER
+   Margins: 13mm (3.1cqw) top/outer, 14mm (3.33cqw) bottom, 11mm (2.62cqw) inner
+   ========================================================================== */
+
+.page {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.page--left {
+  padding: 3.1cqw 2.62cqw 3.4cqw 3.1cqw;
+}
+
+.page--right {
+  padding: 3.1cqw 3.1cqw 3.4cqw 2.62cqw;
+}
+
+/* Full-bleed hero page: image bleeds top/sides, crisp white band protects footer */
+.page--bleed-right {
+  padding: 0 0 3.2cqw 0;
+}
+
+.page--bleed-left {
+  padding: 0 0 3.2cqw 0;
+}
+
+/* Running Footer (002–031) */
+.page-footer {
+  position: absolute;
+  bottom: 1.35cqw;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 0.58cqw;
+  line-height: 1;
+  color: var(--meta);
+  letter-spacing: 0.01em;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.page--left .page-footer,
+.page--bleed-left .page-footer {
+  left: 3.1cqw;
+  right: 2.62cqw;
+}
+
+.page--right .page-footer,
+.page--bleed-right .page-footer {
+  left: 2.62cqw;
+  right: 3.1cqw;
+}
+
+.pg-num {
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.pg-meta,
+.pg-title {
+  font-weight: 500;
+  color: var(--meta);
+}
+
+.pg-title {
+  color: var(--body);
+}
+
+/* ==========================================================================
+   TYPOGRAPHY SYSTEM
+   ========================================================================== */
+
+.title-xl {
+  font-size: 3.25cqw;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.94;
+  color: var(--ink);
+}
+
+.title-lg {
+  font-size: 2.85cqw;
+  font-weight: 800;
+  letter-spacing: -0.042em;
+  line-height: 0.95;
+  color: var(--ink);
+}
+
+.title-md {
+  font-size: 1.55cqw;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  color: var(--ink);
+}
+
+.eyebrow {
+  font-size: 0.56cqw;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--meta);
+}
+
+.project-meta {
+  font-size: 0.64cqw;
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--meta);
+  margin-top: 0.85cqw;
+}
+
+.project-meta strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.body-copy {
+  font-size: 0.72cqw;
+  font-weight: 400;
+  line-height: 1.46;
+  color: var(--body);
+}
+
+.body-copy--narrow {
+  max-width: 78%;
+}
+
+.body-copy p + p {
+  margin-top: 0.65cqw;
+}
+
+.caption {
+  font-size: 0.58cqw;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--meta);
+}
+
+.caption strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.link-subtle {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.32);
+  padding-bottom: 0.05cqw;
+  transition: border-color 0.15s ease;
+}
+
+.link-subtle:hover {
+  border-bottom-color: var(--ink);
+}
+
+/* ==========================================================================
+   MEDIA CONTAINERS & HELPERS
+   ========================================================================== */
+
+.media-frame {
+  position: relative;
+  overflow: hidden;
+  background: #F4F4F2;
+  width: 100%;
+  height: 100%;
+}
+
+.media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.media-frame--contain {
+  background: #FFFFFF;
+}
+
+.media-frame--contain img {
+  object-fit: contain;
+}
+
+.blend-multiply {
+  mix-blend-mode: multiply;
+}
+
+.hero-full {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ==========================================================================
+   SPREAD 01 (002 | 003) — ABOUT & TABLE OF CONTENTS
+   ========================================================================== */
+
+.about-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+}
+
+.about-top {
+  display: grid;
+  grid-template-columns: 1fr 11.2cqw;
+  gap: 2.2cqw;
+  align-items: start;
+}
+
+.about-lead {
+  font-size: 1.05cqw;
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-top: 1.2cqw;
+}
+
+.about-bio {
+  font-size: 0.72cqw;
+  line-height: 1.48;
+  color: var(--body);
+  margin-top: 0.85cqw;
+}
+
+.about-portrait {
+  width: 11.2cqw;
+  height: 11.2cqw;
+  overflow: hidden;
+  background: #EFEFEF;
+  margin-top: 0.35cqw;
+}
+
+.about-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4cqw;
+  padding: 1.3cqw 0;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.pillar__title {
+  font-size: 0.78cqw;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin-bottom: 0.35cqw;
+}
+
+.pillar__desc {
+  font-size: 0.64cqw;
+  line-height: 1.42;
+  color: var(--body);
+}
+
+.about-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.6cqw;
+}
+
+.about-recognition {
+  font-size: 0.62cqw;
+  line-height: 1.45;
+  color: var(--meta);
+  max-width: 58%;
+}
+
+.about-recognition strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.about-contact {
+  text-align: right;
+  font-size: 0.62cqw;
+  line-height: 1.5;
+  color: var(--body);
+}
+
+.about-contact a {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.about-cv-link {
+  display: inline-block;
+  margin-top: 0.3cqw;
+  font-size: 0.6cqw;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 0.08cqw;
+}
+
+/* Table of Contents (Page 003) — Cezary pp.004–005 aesthetic */
+.toc-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+}
+
+.toc-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95cqw;
+  margin: auto 0;
+  padding: 1.2cqw 0 1.4cqw 4.5cqw;
+}
+
+/* Row height follows the page, not the 16px root font, so narrow windows do not overflow */
+.toc-item {
+  font-size: 1.52cqw;
+  line-height: 1.05;
+}
+
+.toc-item a {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.35cqw;
+  font-size: 1.52cqw;
+  font-weight: 700;
+  letter-spacing: -0.032em;
+  line-height: 1.05;
+  color: var(--ink);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.toc-item a:hover {
+  opacity: 0.62;
+  transform: translateX(0.25cqw);
+}
+
+.toc-item sup {
+  font-size: 0.56cqw;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--meta);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  margin-top: 0.15cqw;
+}
+
+.toc-note {
+  padding-left: 4.5cqw;
+  font-size: 0.58cqw;
+  color: var(--meta);
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   OPENER SPREADS (LEFT: TITLE + COPY + FLOATING ISO / DIAGRAM)
+   ========================================================================== */
+
+.opener-left {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.opener-copy {
+  margin-top: 1.15cqw;
+  max-width: 82%;
+}
+
+.opener-visual {
+  margin-top: auto;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 1.2cqw;
+}
+
+.opener-visual img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ==========================================================================
+   BEFORE / AFTER INTERACTIVE COMPARISON (WEB SLIDER → PRINT SIDE-BY-SIDE)
+   ========================================================================== */
+
+.ba-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1cqw;
+  height: 100%;
+}
+
+.ba-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38cqw;
+  flex: 1;
+  min-height: 0;
+}
+
+.ba-compare {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #F4F4F2;
+  --pos: 50%;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  cursor: ew-resize;
+}
+
+.ba-pane {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ba-pane img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+.ba-pane--before {
+  z-index: 2;
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+
+.ba-pane--after {
+  z-index: 1;
+}
+
+.ba-tag {
+  position: absolute;
+  top: 0.65cqw;
+  z-index: 4;
+  font-size: 0.5cqw;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.22cqw 0.48cqw;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.ba-pane--before .ba-tag {
+  left: 0.65cqw;
+}
+
+.ba-pane--after .ba-tag {
+  right: 0.65cqw;
+}
+
+.ba-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  width: 1.5px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.28);
+  z-index: 5;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.ba-handle {
+  position: absolute;
+  top: 50%;
+  left: var(--pos);
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  width: 1.9cqw;
+  height: 1.9cqw;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 1px solid rgba(17, 17, 17, 0.16);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  display: grid;
+  place-items: center;
+  font-size: 0.68cqw;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  pointer-events: none;
+}
+
+.ba-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.56cqw;
+  color: var(--meta);
+}
+
+.ba-meta-row strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Metric strip (Spread 03, Spread 15) */
+.metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2cqw;
+  padding-top: 1.1cqw;
+  border-top: 1px solid var(--hairline);
+}
+
+.metric-item__val {
+  font-size: 0.96cqw;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.metric-item__lbl {
+  font-size: 0.56cqw;
+  color: var(--meta);
+  margin-top: 0.18cqw;
+  line-height: 1.3;
+}
+
+/* ==========================================================================
+   PROJECT-SPECIFIC EDITORIAL GRIDS
+   ========================================================================== */
+
+/* 2x2 Gallery Grid (RATO p.011, Grun p.029) */
+.grid-2x2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 0.95cqw;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Stacked 2-row Editorial Plates */
+.stack-2 {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 1.05cqw;
+  height: 100%;
+}
+
+.stack-hero-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95cqw;
+  height: 100%;
+}
+
+.stack-hero-pair__top {
+  flex: 1.35;
+  min-height: 0;
+}
+
+.stack-hero-pair__bottom {
+  flex: 0.85;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.95cqw;
+}
+
+/* RATO Flow Diagram Strip */
+.rato-flow-box {
+  margin-top: 1.05cqw;
+  padding-top: 0.95cqw;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65cqw;
+}
+
+.rato-flow-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rato-logo-mark {
+  height: 1.35cqw;
+  width: auto;
+  opacity: 0.88;
+}
+
+/* Borde Costero Technical Spread (014–015) */
+.tesis-detail-split {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 1.4cqw;
+  flex: 1;
+  min-height: 0;
+  align-items: stretch;
+}
+
+.callout-table {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.72cqw;
+  border-left: 1px solid var(--hairline);
+  padding-left: 1.2cqw;
+}
+
+.callout-row {
+  display: block;
+}
+
+.callout-text {
+  font-size: 0.59cqw;
+  line-height: 1.36;
+  color: var(--body);
+}
+
+.callout-text strong {
+  color: var(--ink);
+  font-weight: 600;
+  display: block;
+}
+
+/* Legend strip */
+.legend-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55cqw 1.4cqw;
+  padding-top: 0.85cqw;
+  border-top: 1px solid var(--hairline);
+  font-size: 0.58cqw;
+  color: var(--body);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35cqw;
+}
+
+.legend-item strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Ripamonti Technical Spread (024–025) */
+.ripamonti-plans-top {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 1.1cqw;
+  flex: 1.15;
+  min-height: 0;
+}
+
+.ripamonti-elev-bottom {
+  flex: 0.75;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35cqw;
+  padding-top: 0.8cqw;
+  border-top: 1px solid var(--hairline);
+}
+
+.ripamonti-right-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85cqw;
+  height: 100%;
+}
+
+.ripamonti-sec-box {
+  flex: 0.78;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25cqw;
+}
+
+.ripamonti-render-box {
+  flex: 1.25;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32cqw;
+}
+
+/* Plaza Tres Culturas (026–027) */
+.plaza-left-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 0.9cqw;
+}
+
+.plaza-top-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 1.3cqw;
+  flex: 1;
+  min-height: 0;
+  align-items: stretch;
+}
+
+.plaza-sections-strip {
+  height: 6.2cqw;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28cqw;
+  padding-top: 0.65cqw;
+  border-top: 1px solid var(--hairline);
+}
+
+/* Grun Opener Left (028) */
+.grun-left-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 1.05cqw;
+}
+
+.grun-left-hero {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.38cqw;
+}
+
+/* AI Systems & Closing Contact (030–031) */
+.systems-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.1cqw;
+  margin-top: 1.15cqw;
+  padding-top: 0.95cqw;
+  border-top: 1px solid var(--hairline);
+}
+
+.sys-item__title {
+  font-size: 0.68cqw;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.28cqw;
+}
+
+.sys-item__desc {
+  font-size: 0.59cqw;
+  line-height: 1.4;
+  color: var(--body);
+}
+
+.systems-diagram {
+  margin-top: 1.35cqw;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.systems-diagram img {
+  width: 100%;
+  max-height: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.jl-right-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 0.95cqw;
+}
+
+.jl-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.2cqw;
+  padding-bottom: 0.8cqw;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.jl-kpis {
+  display: flex;
+  gap: 1.5cqw;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.jl-kpi__val {
+  font-size: 0.86cqw;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.jl-kpi__lbl {
+  font-size: 0.52cqw;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--meta);
+}
+
+.jl-diagrams-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.28fr;
+  gap: 0.85cqw;
+  flex: 1;
+  min-height: 0;
+  align-items: stretch;
+}
+
+.jl-diagram-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35cqw;
+  min-height: 0;
+}
+
+.jl-diagram-card__img {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.jl-diagram-card__img img {
+  width: 112%;
+  max-width: none;
+  height: auto;
+  max-height: 108%;
+  object-fit: contain;
+}
+
+.closing-contact {
+  margin-top: auto;
+  padding-top: 1.0cqw;
+  border-top: 1.5px solid var(--ink);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.2cqw;
+  align-items: end;
+}
+
+.closing-contact__title {
+  font-size: 1.15cqw;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.closing-contact__sub {
+  font-size: 0.6cqw;
+  color: var(--meta);
+  margin-top: 0.2cqw;
+}
+
+.closing-contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.35cqw 1.1cqw;
+  font-size: 0.61cqw;
+  font-weight: 600;
+  color: var(--ink);
+  max-width: 24cqw;
+}
+
+.closing-contact__links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Millwork drawings (033): tight viewBoxes, so they need no oversizing or cropping */
+.jl-diagram-card__img img.jl-iso {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+}
+
+/* Borde Costero views (017): taller lookout-tower plate, riverfront starts lower */
+.stack-2.stack-2--costero {
+  grid-template-rows: minmax(0, 1.22fr) minmax(0, 1fr);
+}
+
+/* ==========================================================================
+   PRINT / PDF EXPORT (@page 420mm × 210mm · 16 EXACT PAGES)
+   ========================================================================== */
+
+@page {
+  size: 420mm 210mm;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    width: 420mm;
+    margin: 0;
+    padding: 0;
+    background: #FFFFFF;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .web-nav,
+  .toc-drawer,
+  .toc-backdrop,
+  .book-stage {
+    display: none !important;
+  }
+
+  .portfolio-stage {
+    padding: 0;
+    margin: 0;
+  }
+
+  .spread {
+    width: 420mm;
+    height: 210mm;
+    max-width: none;
+    margin: 0;
+    box-shadow: none;
+    break-after: page;
+    page-break-after: always;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .spread:last-of-type {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  /* Whisper-light gutter crease in PDF so spreads stay razor-crisp */
+  .spread::after {
+    background: linear-gradient(
+      90deg,
+      transparent 49.2%,
+      rgba(0, 0, 0, 0.018) 49.8%,
+      rgba(0, 0, 0, 0.025) 50%,
+      rgba(0, 0, 0, 0.012) 50.3%,
+      transparent 50.8%
+    );
+  }
+
+  .spread--cover::after {
+    display: none;
+  }
+
+  .cover-plate {
+    box-shadow: none !important;
+  }
+
+  /* Preview/PDFKit draws blurred box-shadows as a flat grey block, so print uses a rendered shadow */
+  .spread--cover {
+    background: #F2F2F2 url("./assets/enhanced/cover_print_shadow.jpg") center / 100% 100% no-repeat !important;
+  }
+
+  /* Switch Before/After interactive sliders to complete side-by-side frames in PDF */
+  .ba-compare {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0.45cqw !important;
+    background: #FFFFFF !important;
+    cursor: default !important;
+  }
+
+  /* Wide architectural facade comparison stacks BEFORE over AFTER in print */
+  .ba-compare--wide {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: 1fr 1fr !important;
+    gap: 0.55cqw !important;
+  }
+
+  .ba-pane {
+    position: relative !important;
+    inset: auto !important;
+    clip-path: none !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow: hidden !important;
+  }
+
+  .ba-pane--before {
+    order: 1 !important;
+  }
+
+  .ba-pane--after {
+    order: 2 !important;
+  }
+
+  .ba-pane--after .ba-tag {
+    left: 0.5cqw !important;
+    right: auto !important;
+  }
+
+  .ba-pane--before .ba-tag {
+    left: 0.5cqw !important;
+  }
+
+  .ba-divider,
+  .ba-handle,
+  .screen-only {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   SMALL VIEWPORT FALLBACK (MOBILE WEB VIEWING)
+   ========================================================================== */
+
+@media screen and (max-width: 768px) {
+  .web-nav {
+    top: 10px;
+    padding: 5px 8px;
+    gap: 4px;
+    font-size: 11px;
+    max-width: 96vw;
+  }
+
+  .web-nav__indicator {
+    display: none;
+  }
+
+  .portfolio-stage {
+    padding: 62px 0 48px;
+  }
+
+  .spread {
+    width: 97vw;
+    margin-bottom: 20px;
+  }
+}
+
+/* ==========================================================================
+   INTERACTIVE 3D SQUARE BOOK MODE (VIEWPORTS >= 820px)
+   CRITICAL: container-type: inline-size lives ONLY on .book-sizer, NEVER on
+   .book-scene, .book-body, or .book-leaf so transform-style: preserve-3d
+   stays 100% unflattened while preserving exact cqw typography & grids.
+   ========================================================================== */
+
+.web-nav__mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  background: rgba(17, 17, 17, 0.055);
+  border-radius: 999px;
+  gap: 2px;
+}
+
+.web-nav__mode-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--meta);
+  padding: 5px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.web-nav__mode-btn:hover:not(.is-active) {
+  color: var(--ink);
+}
+
+.web-nav__mode-btn.is-active {
+  background: #FFFFFF;
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.web-nav__sound-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--body);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.web-nav__sound-btn:hover {
+  background: rgba(17, 17, 17, 0.06);
+  color: var(--ink);
+}
+
+.web-nav__sound-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.web-nav__sound-btn .sound-wave {
+  transition: opacity 0.15s ease;
+}
+
+.web-nav__sound-btn .sound-mute {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.web-nav__sound-btn.is-muted {
+  color: var(--meta);
+}
+
+.web-nav__sound-btn.is-muted .sound-wave {
+  opacity: 0;
+}
+
+.web-nav__sound-btn.is-muted .sound-mute {
+  opacity: 1;
+}
+
+body.is-book-mode {
+  overflow: hidden;
+  height: 100vh;
+}
+
+body.is-book-mode .portfolio-stage {
+  display: none;
+}
+
+.book-stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 72px 58px 52px;
+  background: radial-gradient(circle at 50% 44%, #F4F4F2 0%, #E7E7E4 100%);
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+}
+
+.book-stage[hidden] {
+  display: none;
+}
+
+.book-sizer {
+  position: relative;
+  width: min(1240px, 92vw, calc((100vh - 150px) * 2));
+  aspect-ratio: 2 / 1;
+  container-type: inline-size;
+  flex-shrink: 0;
+}
+
+.book-scene {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: none;
+}
+
+.book-scene.is-dragging {
+  cursor: grabbing;
+}
+
+.book-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.book-desk-shadow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 2px;
+  background: transparent;
+  box-shadow:
+    0 26px 62px rgba(0, 0, 0, 0.16),
+    0 10px 24px rgba(0, 0, 0, 0.09),
+    0 2px 6px rgba(0, 0, 0, 0.05);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.book-edges {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  pointer-events: none;
+  z-index: 2;
+  background: repeating-linear-gradient(
+    90deg,
+    #F7F7F5 0px,
+    #F7F7F5 1.25px,
+    #D8D8D2 1.25px,
+    #D8D8D2 2px
+  );
+  border-top: 1px solid #D4D4CE;
+  border-bottom: 1px solid #CECEC8;
+}
+
+.book-edges--left {
+  right: 100%;
+  border-left: 1px solid #C6C6C0;
+  border-radius: 2px 0 0 2px;
+  box-shadow: inset -3px 0 5px rgba(0, 0, 0, 0.08), -2px 2px 6px rgba(0, 0, 0, 0.07);
+}
+
+.book-edges--right {
+  left: 100%;
+  border-right: 1px solid #C6C6C0;
+  border-radius: 0 2px 2px 0;
+  box-shadow: inset 3px 0 5px rgba(0, 0, 0, 0.08), 2px 2px 6px rgba(0, 0, 0, 0.07);
+}
+
+.book-cast-shadow {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 35;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.book-cast-shadow--right {
+  left: 50%;
+}
+
+.book-cast-shadow--left {
+  left: 0;
+}
+
+.curl-face {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  transform-origin: 0 0;
+  background: var(--paper);
+  border: 1px solid rgba(17, 17, 17, 0.055);
+}
+
+.curl-face--front {
+  border-left-color: rgba(17, 17, 17, 0.03);
+}
+
+.curl-face--back {
+  border-right-color: rgba(17, 17, 17, 0.03);
+}
+
+/* Gutter shade belongs to the paper: the spine is the left edge of a front face
+   and the right edge of a back face, at rest and all through a turn. The 1px
+   border sits outside the shade, so it is darkened to match on that side. */
+.curl-face.has-gutter::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 29;
+}
+
+.curl-face--front.has-gutter {
+  border-left-color: rgba(17, 17, 17, 0.128);
+}
+
+.curl-face--front.has-gutter::after {
+  background:
+    linear-gradient(90deg, rgba(0,0,0,0.072) 0%, rgba(0,0,0,0.04) 0.16%, rgba(0,0,0,0.013) 1.87%, rgba(0,0,0,0) 5.2%),
+    linear-gradient(90deg, rgba(0,0,0,0.052) 0%, rgba(0,0,0,0.016) 3.2%, rgba(0,0,0,0) 8%);
+}
+
+.curl-face--back.has-gutter {
+  border-right-color: rgba(17, 17, 17, 0.138);
+}
+
+.curl-face--back.has-gutter::after {
+  background:
+    linear-gradient(270deg, rgba(0,0,0,0.083) 0%, rgba(0,0,0,0.027) 1.66%, rgba(0,0,0,0) 5.2%),
+    linear-gradient(270deg, rgba(0,0,0,0.058) 0%, rgba(0,0,0,0.018) 3.2%, rgba(0,0,0,0) 8%);
+}
+
+.curl-face img {
+  -webkit-user-drag: none;
+}
+
+.curl-face.is-active {
+  will-change: transform, clip-path;
+}
+
+.curl-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+}
+
+/* Front cover fills the square 1:1 leaf board cleanly in Book Mode */
+.curl-face .cover-plate {
+  width: 100%;
+  height: 100%;
+  box-shadow: none;
+}
+
+/* Minimalist Swiss Back Cover (Leaf 15 Back) */
+.back-cover {
+  width: 100%;
+  height: 100%;
+  background: #FFFFFF;
+  padding: 3.1cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--ink);
+}
+
+.back-cover__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.56cqw;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--meta);
+  padding-bottom: 1.1cqw;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.back-cover__center {
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85cqw;
+}
+
+.back-cover__name {
+  font-size: 2.35cqw;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+  color: var(--ink);
+}
+
+.back-cover__role {
+  font-size: 0.82cqw;
+  font-weight: 500;
+  color: var(--body);
+  letter-spacing: -0.01em;
+}
+
+.back-cover__links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42cqw;
+  margin-top: 0.85cqw;
+  font-size: 0.68cqw;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.back-cover__links a {
+  width: fit-content;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.22);
+  padding-bottom: 0.08cqw;
+  transition: border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.back-cover__links a:hover {
+  border-bottom-color: var(--ink);
+  opacity: 0.7;
+}
+
+.back-cover__return-btn {
+  margin-top: 1.3cqw;
+  appearance: none;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.68cqw;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 0.62cqw 1.25cqw;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.back-cover__return-btn:hover {
+  background: #2C2C2C;
+  transform: translateY(-1px);
+}
+
+.back-cover__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.56cqw;
+  color: var(--meta);
+  padding-top: 1.0cqw;
+  border-top: 1px solid var(--hairline);
+}
+
+/* Side Navigation Chevrons */
+.book-chevron {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 80;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  appearance: none;
+  border: 1px solid rgba(17, 17, 17, 0.12);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+  transition: opacity 0.2s ease, background 0.15s ease, transform 0.15s ease;
+}
+
+.book-chevron--prev {
+  left: 16px;
+}
+
+.book-chevron--next {
+  right: 16px;
+}
+
+.book-chevron:hover:not(.is-disabled) {
+  background: #FFFFFF;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.book-chevron.is-disabled {
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+/* Subtle bottom interaction hint */
+.book-hint {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 70;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  color: var(--meta);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(17, 17, 17, 0.07);
+  border-radius: 999px;
+  padding: 5px 14px;
+  pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.book-hint.is-hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(6px);
+}
+
+@media screen and (max-width: 819px) {
+  .web-nav__mode-toggle,
+  .web-nav__sound-btn {
+    display: none !important;
+  }
+}

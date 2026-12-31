@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio 2026 — Joaquín Nalivaiko · Arquitectura, IA y Producción</title>
+  <meta name="description" content="Portafolio de arquitectura, visualización con IA e ingeniería de producción de Joaquín Nalivaiko (2026). Del concepto con IA a la producción CNC." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111111'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-weight='700' font-size='14' fill='%23FFFFFF'%3EJN%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- Barra de navegación flotante web (oculta en impresión) -->
+  <nav class="web-nav" aria-label="Navegación del portafolio">
+    <a class="web-nav__brand" href="#cover">JN / 2026</a>
+    <span class="web-nav__sep" aria-hidden="true"></span>
+    <span class="web-nav__indicator" id="spreadIndicator">001 / 033</span>
+    <span class="web-nav__sep" aria-hidden="true"></span>
+    <button type="button" class="web-nav__btn" id="tocOpenBtn" aria-expanded="false" aria-controls="tocDrawer">Índice</button>
+    <div class="web-nav__mode-toggle" role="group" aria-label="Modo de vista">
+      <button type="button" class="web-nav__mode-btn is-active" data-view-mode="book" aria-pressed="true">Libro</button>
+      <button type="button" class="web-nav__mode-btn" data-view-mode="scroll" aria-pressed="false">Continuo</button>
+    </div>
+    <button type="button" class="web-nav__sound-btn" id="soundToggleBtn" aria-label="Silenciar sonido de papel" aria-pressed="true" title="Silenciar sonido de papel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path class="sound-wave" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path class="sound-wave" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        <line class="sound-mute" x1="22" y1="9" x2="16" y2="15"></line>
+        <line class="sound-mute" x1="16" y1="9" x2="22" y2="15"></line>
+      </svg>
+    </button>
+    <div class="web-nav__lang" aria-label="Idioma">
+      <a href="./index.html">EN</a>
+      <a href="./es.html" class="is-active" aria-current="page">ES</a>
+    </div>
+    <a class="web-nav__btn" href="./cv-es.html">CV</a>
+    <a class="web-nav__btn web-nav__btn--primary" href="./exports/Joaquin_Nalivaiko_Portfolio_2026_ES.pdf" download>PDF</a>
+  </nav>
+
+  <!-- Panel lateral de Índice (oculto en impresión) -->
+  <div class="toc-backdrop" id="tocBackdrop" aria-hidden="true"></div>
+  <aside class="toc-drawer" id="tocDrawer" aria-hidden="true" aria-label="Índice de Contenidos">
+    <div class="toc-drawer__head">
+      <span class="toc-drawer__title">Índice de Contenidos</span>
+      <button type="button" class="toc-drawer__close" id="tocCloseBtn" aria-label="Cerrar índice">&times;</button>
+    </div>
+    <ul class="toc-drawer__list">
+      <li><a class="toc-drawer__link" href="#cover"><span>Portada</span><span class="toc-drawer__pages">001</span></a></li>
+      <li><a class="toc-drawer__link" href="#about"><span>Perfil e Índice</span><span class="toc-drawer__pages">002–003</span></a></li>
+      <li><a class="toc-drawer__link" href="#ai-render-refresh"><span>01 · Actualización de Renders IA</span><span class="toc-drawer__pages">004–007</span></a></li>
+      <li><a class="toc-drawer__link" href="#rato"><span>02 · RATO Café de Especialidad</span><span class="toc-drawer__pages">008–011</span></a></li>
+      <li><a class="toc-drawer__link" href="#borde-costero"><span>03 · Borde Costero</span><span class="toc-drawer__pages">012–017</span></a></li>
+      <li><a class="toc-drawer__link" href="#ceid"><span>04 · CEID Centro de Innovación</span><span class="toc-drawer__pages">018–021</span></a></li>
+      <li><a class="toc-drawer__link" href="#ripamonti"><span>05 · Almacenes Ripamonti</span><span class="toc-drawer__pages">022–025</span></a></li>
+      <li><a class="toc-drawer__link" href="#plaza-tres-culturas"><span>06 · Plaza Tres Culturas</span><span class="toc-drawer__pages">026–027</span></a></li>
+      <li><a class="toc-drawer__link" href="#grun"><span>07 · Visualizaciones Grun</span><span class="toc-drawer__pages">028–031</span></a></li>
+      <li><a class="toc-drawer__link" href="#ai-systems"><span>08 · Sistemas IA y Producción</span><span class="toc-drawer__pages">032–033</span></a></li>
+    </ul>
+    <div class="toc-drawer__footer">
+      <div>Joaquín Nalivaiko · Buenos Aires · Remoto</div>
+      <div>
+        <a href="./cv-es.html">Ver CV Completo</a> &nbsp;&middot;&nbsp;
+        <a href="./exports/Joaquin_Nalivaiko_Portfolio_2026_ES.pdf" download>Descargar PDF</a>
+      </div>
+    </div>
+  </aside>
+
+  <main class="portfolio-stage">
+
+    <!-- ====================================================================
+         SPREAD 00 — PORTADA
+         ==================================================================== -->
+    <section class="spread spread--cover" id="cover" data-pages="001" aria-label="Portada">
+      <div class="cover-plate cover-plate--es">
+        <header class="cover-plate__header">
+          <h1 class="cover-plate__title"><span class="cover-plate__sr">Portafolio</span>
+          <svg viewBox="1127 511 1299 217.5" aria-hidden="true" focusable="false" fill="currentColor">
+            <path fill-rule="evenodd" d="M1127.1 513.4H1224C1261 513.4 1289 541 1289 580.7C1289 620 1261 647.9 1224 647.9H1176.6V724.4H1127.1ZM1176.6 554V609H1221C1237 609 1246.4 598 1246.4 581.5C1246.4 565 1237 554 1221 554ZM1376.3 564.3C1423.5 564.3 1457.0 598.3 1457.0 646.2C1457.0 694.2 1423.5 728.2 1376.3 728.2C1329.2 728.2 1295.7 694.2 1295.7 646.2C1295.7 598.3 1329.2 564.3 1376.3 564.3ZM1376.8 603.3C1399.7 603.3 1410.9 617.7 1410.9 646.8C1410.9 675.9 1399.7 690.3 1376.8 690.3C1354.0 690.3 1342.8 675.9 1342.8 646.8C1342.8 617.7 1354.0 603.3 1376.8 603.3ZM1471.4 568.2H1513.8L1514.3 583C1523 570 1539 563.5 1562 564.3V611C1532 608.5 1517.1 622 1517.1 646V724.4H1471.4ZM1574.7 526.2H1619.3V568.2H1702.8V600.5H1619.3V667C1619.3 682 1627 688.7 1639.5 688.7C1652 688.7 1660 682 1660 667V621.5H1702.8V667C1702.8 708 1677 728.7 1639 728.7C1598 728.7 1574.7 705 1574.7 667Z"/>
+            <path stroke="currentColor" stroke-width="8" d="M1845.4 721.7V614.7C1845.4 583.9 1824.5 568.3 1783.7 568.3C1742.9 568.3 1721.7 585.6 1719.2 620.5H1756.9C1758.8 604.9 1765.3 599.9 1784.5 599.9C1799.6 599.9 1807.2 604.9 1807.2 615.0C1807.2 630.9 1795.4 629.2 1775.9 632.6L1760.2 635.4C1730.3 640.7 1715.8 653.5 1715.8 680.9C1715.8 710.2 1736.5 724.2 1761.6 724.2C1778.4 724.2 1793.8 716.9 1807.4 702.7V721.7ZM1807.2 657.1C1807.2 679.8 1796.0 692.6 1776.1 692.6C1763.0 692.6 1754.9 687.6 1754.9 676.4C1754.9 665.0 1761.1 660.8 1777.3 657.7L1790.7 655.2C1801.0 653.2 1802.7 652.7 1807.2 650.4Z"/>
+            <path fill-rule="evenodd" transform="translate(145.1 0)" d="M1738.8 724.7V600.5H1715.3V568.2H1738.8V558C1738.8 527 1763 511 1806.3 510.8V547C1790 547 1783.7 551 1783.7 562V568.2H1806.3V600.5H1783.7V724.7ZM1893.2 564.3C1940.4 564.3 1973.8999999999999 598.3 1973.8999999999999 646.2C1973.8999999999999 694.2 1940.4 728.2 1893.2 728.2C1846.1 728.2 1812.6 694.2 1812.6 646.2C1812.6 598.3 1846.1 564.3 1893.2 564.3ZM1893.8 603.3C1916.6 603.3 1927.8 617.7 1927.8 646.8C1927.8 675.9 1916.6 690.3 1893.8 690.3C1870.9 690.3 1859.6999999999998 675.9 1859.6999999999998 646.8C1859.6999999999998 617.7 1870.9 603.3 1893.8 603.3ZM1992.4 511H2038.4V724.6H1992.4ZM2059.6 511H2105.2V549H2059.6ZM2059.6 568H2105.2V724.6H2059.6ZM2200.2 564.3C2247.4 564.3 2280.9 598.3 2280.9 646.2C2280.9 694.2 2247.4 728.2 2200.2 728.2C2153.1 728.2 2119.6 694.2 2119.6 646.2C2119.6 598.3 2153.1 564.3 2200.2 564.3ZM2200.8 603.3C2223.6 603.3 2234.7999999999997 617.7 2234.7999999999997 646.8C2234.7999999999997 675.9 2223.6 690.3 2200.8 690.3C2177.9 690.3 2166.7 675.9 2166.7 646.8C2166.7 617.7 2177.9 603.3 2200.8 603.3Z"/>
+          </svg>
+          </h1>
+          <div class="cover-plate__meta">Joaquín<br />Nalivaiko<br />Arquitectura<br />2026</div>
+        </header>
+        <div class="cover-plate__hero">
+          <img src="./assets/enhanced/tesis_pavilion_front_nb3_2x.jpg" alt="Pabellón de madera Borde Costero sobre el río Salado — visualización arquitectónica refinada con IA" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPREAD 01 (002 | 003) — PERFIL E ÍNDICE
+         ==================================================================== -->
+    <section class="spread" id="about" data-pages="002–003" aria-label="Perfil e Índice de Contenidos">
+      <div class="page page--left">
+        <div class="about-layout">
+          <div class="about-top">
+            <div>
+              <h2 class="title-xl">Perfil</h2>
+              <p class="about-lead">Un arquitecto que construye las herramientas: del concepto con IA a la producción CNC.</p>
+              <p class="about-bio">
+                Durante siete años diseñé, visualicé e ingenié proyectos de arquitectura, interiorismo y mobiliario para clientes en Argentina, España y Estados Unidos. Hoy combino el diseño espacial con flujos propios de imagen IA, automatización en Python y agentes para eliminar la fricción entre idea y fabricación.
+              </p>
+            </div>
+            <div class="about-portrait">
+              <img src="./assets/enhanced/portrait_square_bw.jpg" alt="Retrato de Joaquín Nalivaiko" />
+            </div>
+          </div>
+
+          <div class="pillars-grid">
+            <div>
+              <div class="pillar__title">Diseñar</div>
+              <div class="pillar__desc">Arquitectura, interiorismo comercial, concursos urbanos y sistemas de mobiliario a medida.</div>
+            </div>
+            <div>
+              <div class="pillar__title">Visualizar</div>
+              <div class="pillar__desc">Modelado 3D, renderizado arquitectónico, flujos en ComfyUI, Nano Banana y LoRAs.</div>
+            </div>
+            <div>
+              <div class="pillar__title">Automatizar</div>
+              <div class="pillar__desc">Scripts en Python, control de Blender vía MCP, agentes de escritorio y producción KCD a CNC.</div>
+            </div>
+          </div>
+
+          <div class="about-bottom">
+            <div class="about-recognition">
+              <strong>Trayectoria y Reconocimientos</strong><br />
+              Cofundador, FourOne Studio (Sep 2026 – Presente) &middot; Publicado en <em>La Vanguardia</em> (Barcelona) &middot; Mención Honorífica Concurso Nacional CEID &middot; Arquitecto FADU–UNL (2023)
+            </div>
+            <div class="about-contact">
+              <div><a href="mailto:nalivaikojoaquin@gmail.com">nalivaikojoaquin@gmail.com</a></div>
+              <div>+54 9 345 411-8875 &middot; Buenos Aires / Remoto</div>
+              <div><a class="about-cv-link" href="./cv-es.html">Curriculum Vitae &rarr;</a></div>
+            </div>
+          </div>
+        </div>
+        <footer class="page-footer">
+          <span class="pg-num">002</span>
+          <span class="pg-meta">Portafolio 2026</span>
+        </footer>
+      </div>
+
+      <div class="page page--right">
+        <div class="toc-page">
+          <h2 class="title-xl">Índice de<br />Contenidos</h2>
+          <ol class="toc-list">
+            <li class="toc-item"><a href="#ai-render-refresh">Actualización de Renders IA<sup>004–007</sup></a></li>
+            <li class="toc-item"><a href="#rato">RATO Café de Especialidad<sup>008–011</sup></a></li>
+            <li class="toc-item"><a href="#borde-costero">Borde Costero<sup>012–017</sup></a></li>
+            <li class="toc-item"><a href="#ceid">CEID Centro de Innovación<sup>018–021</sup></a></li>
+            <li class="toc-item"><a href="#ripamonti">Almacenes Ripamonti<sup>022–025</sup></a></li>
+            <li class="toc-item"><a href="#plaza-tres-culturas">Plaza Tres Culturas<sup>026–027</sup></a></li>
+            <li class="toc-item"><a href="#grun">Visualizaciones Grun<sup>028–031</sup></a></li>
+            <li class="toc-item"><a href="#ai-systems">Sistemas IA y Producción<sup>032–033</sup></a></li>
+          </ol>
+          <p class="toc-note">Obras seleccionadas 2019–2026 &middot; Arquitectura, visualización IA, automatización e ingeniería CNC.</p>
+        </div>
+        <footer class="page-footer">
+          <span class="pg-title">Índice de Contenidos</span>
+          <span class="pg-num">003</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPREAD 02 (004 | 005) — 01 ACTUALIZACIÓN DE RENDERS IA · PORTADA E INTERIORES
+         ==================================================================== -->
+    <section class="spread" id="ai-render-refresh" data-pages="004–005" aria-label="Actualización de Renders IA">
+      <div class="page page--left">
+        <div class="opener-left">
+          <h2 class="title-lg">Actualización<br />de Renders IA</h2>
+          <div class="project-meta">
+            <strong>FourOne Studio · 2026</strong><br />
+            ComfyUI &middot; Gemini / Nano Banana &middot; LoRAs &middot; Nodos Personalizados
+          </div>
+          <div class="body-copy opener-copy">
+            <p><strong>Problema:</strong> El archivo histórico de renders del estudio había quedado desactualizado, pero volver a modelar y renderizar cada proyecto llevaría semanas.</p>
+            <p><strong>Flujo:</strong> Un grafo modular en ComfyUI combina bloqueo geométrico, generación con Gemini (Nano Banana), LoRAs de materialidad y ajustes nodales de luz.</p>
+            <p><strong>Resultado:</strong> Proyectos archivados actualizados a calidad 4K en minutos, preservando intacta la arquitectura original.</p>
+          </div>
+          <div class="opener-visual">
+            <img src="./assets/svg/comfyui_pipeline_es.svg" alt="Diagrama del pipeline en ComfyUI para actualización de renders" />
+          </div>
+        </div>
+        <footer class="page-footer">
+          <span class="pg-num">004</span>
+          <span class="pg-meta">FourOne Studio 2026</span>
+        </footer>
+      </div>
+
+      <div class="page page--right">
+        <div class="ba-stack">
+          <div class="ba-block">
+            <div class="ba-compare" role="slider" tabindex="0" aria-label="Comparación antes y después del render interior 01" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-initial="50">
+              <div class="ba-pane ba-pane--after">
+                <img src="./assets/media/render-1-ai.jpg" alt="Render de cocina actualizado con IA" />
+                <span class="ba-tag">Después</span>
+              </div>
+              <div class="ba-pane ba-pane--before">
+                <img src="./assets/media/render-1-before.png" alt="Render original de cocina" />
+                <span class="ba-tag">Antes</span>
+              </div>
+              <div class="ba-divider" aria-hidden="true"></div>
+              <div class="ba-handle" aria-hidden="true">&lsaquo;&rsaquo;</div>
+            </div>
+            <div class="ba-meta-row">
+              <span><strong>Interior 01</strong> &middot; Equilibrio lumínico, mesada de roble y detalle de azulejos</span>
+              <span class="screen-only">Deslizar para comparar</span>
+            </div>
+          </div>
+
+          <div class="ba-block">
+            <div class="ba-compare" role="slider" tabindex="0" aria-label="Comparación antes y después del render interior 02" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-initial="50">
+              <div class="ba-pane ba-pane--after">
+                <img src="./assets/media/render-3-ai.jpg" alt="Render de estar comedor actualizado con IA" />
+                <span class="ba-tag">Después</span>
+              </div>
+              <div class="ba-pane ba-pane--before">
+                <img src="./assets/media/render-3-before.png" alt="Render original de estar comedor" />
+                <span class="ba-tag">Antes</span>
+              </div>
+              <div class="ba-divider" aria-hidden="true"></div>
+              <div class="ba-handle" aria-hidden="true">&lsaquo;&rsaquo;</div>
+            </div>
+            <div class="ba-meta-row">
+              <span><strong>Interior 02</strong> &middot; Rebote cálido indirecto y textura real de revoques</span>
+              <span class="screen-only">Deslizar para comparar</span>
+            </div>
+          </div>
+        </div>
+        <footer class="page-footer">
+          <span class="pg-title">Actualización de Renders IA</span>
+          <span class="pg-num">005</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPREAD 03 (006 | 007) — 01 ACTUALIZACIÓN DE RENDERS IA · ESCALA ARQUITECTÓNICA
+         ==================================================================== -->
+    <section class="spread" id="ai-render-scale" data-pages="006–007" aria-label="Actualización de Renders IA a Escala Arquitectónica">
+      <div class="page page--left">
+        <div class="ba-stack">
+          <div class="ba-block" style="flex: 1.3;">
+            <div class="ba-compare" role="slider" tabindex="0" aria-label="Comparación exterior CEID antes y después" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-initial="50">
+              <div class="ba-pane ba-pane--after">
+                <img src="./assets/media/ceid-corner-ai.jpg" alt="Exterior CEID refinado con luz de atardecer" />
+                <span class="ba-tag">Después</span>
+              </div>
+              <div class="ba-pane ba-pane--before">
+                <img src="./assets/media/ceid-corner-before.jpg" alt="Render original exterior CEID" />
+                <span class="ba-tag">Antes</span>
+              </div>
+              <div class="ba-divider" aria-hidden="true"></div>
+              <div class="ba-handle" aria-hidden="true">&lsaquo;&rsaquo;</div>
+            </div>
+            <div class="ba-meta-row">
+              <span><strong>Exterior Cívico CEID</strong> &middot; Pase atmosférico de atardecer y vegetación</span>
+              <span>Geometría bloqueada</span>
+            </div>
+          </div>
+
+          <div class="ba-block" style="flex: 0.9;">
+            <div class="ba-compare" role="slider" tabindex="0" aria-label="Comparación detalle interior antes y después" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-initial="50">
+              <div class="ba-pane ba-pane--after">
+                <img src="./assets/media/render-2-ai.jpg" alt="Detalle interior refinado con IA" />
+                <span class="ba-tag">Después</span>
+              </div>
+              <div class="ba-pane ba-pane--before">
+                <img src="./assets/media/render-2-before.png" alt="Detalle interior original" />
+                <span class="ba-tag">Antes</span>
+              </div>
+              <div class="ba-divider" aria-hidden="true"></div>
+              <div class="ba-handle" aria-hidden="true">&lsaquo;&rsaquo;</div>
+            </div>
+            <div class="ba-meta-row">
+              <span><strong>Pase de Materialidad</strong> &middot; Respuesta especular y nitidez de carpinterías</span>
+              <span>Escalado 4K</span>
+            </div>
+          </div>
+        </div>
+        <footer class="page-footer">
+          <span class="pg-num">006</span>
+          <span class="pg-meta">FourOne Studio 2026</span>
+        </footer>
+      </div>
+
+      <div class="page page--right">
+        <div class="ba-stack">
+          <div class="ba-block" style="flex: 1;">
+            <div class="ba-compare ba-compare--wide" role="slider" tabindex="0" aria-label="Comparación fachada Almacenes Ripamonti antes y después" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-initial="50">
+              <div class="ba-pane ba-pane--after">
+                <img src="./assets/media/ripamonti-facade-ai.jpg" alt="Fachada patrimonial Ripamonti refinada con IA" />
+                <span class="ba-tag">Después</span>
+              </div>
+              <div class="ba-pane ba-pane--before">
+                <img src="./assets/media/ripamonti-facade-before.jpg" alt="Render original fachada Ripamonti" />
+                <span class="ba-tag">Antes</span>
+              </div>
+              <div class="ba-divider" aria-hidden="true"></div>
+              <div class="ba-handle" aria-hidden="true">&lsaquo;&rsaquo;</div>
+            </div>
+            <div class="ba-meta-row">
+              <span><strong>Almacenes Ripamonti</strong> &middot; Pátina histórica, reflejos vidriados y vida urbana</span>
+              <span>Sin remodelar</span>
+            </div>
+          </div>
+
+          <div class="metrics-strip">
+            <div>
+              <div class="metric-item__val">Geometría Fija</div>
+              <div class="metric-item__lbl">Líneas estructurales, vanos y perspectiva intactos</div>
+            </div>
+            <div>
+              <div class="metric-item__val">Sin Remodelar</div>
+              <div class="metric-item__lbl">Renders de archivo renovados en minutos, no semanas</div>
+            </div>
+            <div>
+              <div class="metric-item__val">Entrega 4K</div>
+              <div class="metric-item__lbl">Fidelidad lista para imprenta mediante nodos ComfyUI</div>
+            </div>
+          </div>
+        </div>
+        <footer class="page-footer">
+          <span class="pg-title">Actualización de Renders IA</span>
+          <span class="pg-num">007</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPREAD 04 (008 | 009) — 02 RATO CAFÉ DE ESPECIALIDAD · APERTURA
+         ==================================================================== -->
+    <section class="spread" id="rato" data-pages="008–009" aria-label="RATO Café de Especialidad Apertura">
+      <div class="page page--left">
+        <div class="opener-left">
+          <h2 class="title-lg">RATO<br />Café de Especialidad</h2>
+          <div class="project-meta">
+            <strong>FourOne Studio · 2026</strong><br />
+            Concepto Autogestionado &middot; Interiorismo, Mobiliario e Identidad
+          </div>
+          <div class="body-copy opener-copy">
+            <p>Un café de especialidad compacto concebido como un único sistema integral donde marca, ergonomía del barista y carpintería arquitectónica funcionan al unísono.</p>
+            <p>La barra lineal en cerámica terracota y acero inoxidable ordena el recorrido desde el ingreso y la extracción hasta la exhibición y el salón, optimizando cada metro cuadrado.</p>
+          </div>
+          <div class="opener-visual">
+            <img class="blend-multiply" src="./assets/enhanced/iso_rato_nb3.jpg" alt="Diagrama axonométrico espacial de RATO Café de Especialidad" />
+          </div>
+        </div>
+        <footer class="page-footer">
+          <span class="pg-num">008</span>
+          <span class="pg-meta">FourOne Studio 2026</span>
+        </footer>
+      </div>
+
+      <div class="page page--bleed-right">
+        <img class="hero-full" src="./assets/enhanced/rato-interior-2_2x.jpg" alt="Visualización principal interior de RATO Café de Especialidad" />
+        <footer class="page-footer">
+          <span class="pg-title">RATO Café de Especialidad</span>
+          <span class="pg-num">009</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPREAD 05 (010 | 011) — 02 RATO · ESPACIO, OFICIO E IDENTIDAD
+         ==================================================================== -->
+    <section class="spread" id="rato-detail" data-pages="010–011" aria-label="RATO Espacio, Oficio e Identidad">
+      <div class="page page--left">
+        <div style="display: flex; flex-direction: column; height: 100%;">
+          <div class="media-frame" style="flex: 1; min-height: 0;">
+            <img src="./assets/media/rato-interior-1.webp" alt="Perspectiva interior amplia de RATO con barra de roble y salón" />
+          </div>
+          <div class="rato-flow-box">
+            <div class="rato-flow-header">
+              <span class="eyebrow">Secuencia Espacial Barista–Cliente</span>
+              <img class="rato-logo-mark" src="./assets/media/rato-logo.svg" alt="Isotipo RATO" />
+            </div>
+            <svg viewBox="0 0 760 54" width="100%" aria-label="Flujo RATO: Ingreso, Pedido, Barra, Retiro, Estar">
+              <g font-family="Inter Tight, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#111111">
+                <rect x="2" y="10" width="122" height="34" rx="2" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+                <text x="63" y="31" text-anchor="middle" font-weight="700">01 · INGRESO</text>
+                <line x1="124" y1="27" x2="156" y2="27" stroke="#777777" stroke-width="1"/>
+                <polyline points="150,23 156,27 150,31" fill="none" stroke="#777777" stroke-width="1"/>
+
+                <rect x="160" y="10" width="122" height="34" rx="2" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+                <text x="221" y="31" text-anchor="middle" font-weight="700">02 · PEDIDO</text>
+                <line x1="282" y1="27" x2="314" y2="27" stroke="#777777" stroke-width="1"/>
+                <polyline points="308,23 314,27 308,31" fill="none" stroke="#777777" stroke-width="1"/>
+
+                <rect x="318" y="10" width="124" height="34" rx="2" fill="#F4F4F2" stroke="#111111" stroke-width="1"/>
+                <text x="380" y="31" text-anchor="middle" font-weight="700">03 · BARRA</text>
+                <line x1="442" y1="27" x2="474" y2="27" stroke="#777777" stroke-width="1"/>
+                <polyline points="468,23 474,27 468,31" fill="none" stroke="#777777" stroke-width="1"/>
+
+                <rect x="478" y="10" width="122" height="34" rx="2" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+                <text x="539" y="31" text-anchor="middle" font-weight="700">04 · RETIRO</text>
+                <line x1="600" y1="27" x2="632" y2="27" stroke="#777777" stroke-width="1"/>
+                <polyline points="626,23 632,27 626,31" fill="none" stroke="#777777" stroke-width="1"/>
+
+                <rect x="636" y="10" width="122" height="34" rx="2" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+                <text x="697" y="31" text-anchor="middle" font-weight="700">05 · ESTAR</text>
+              </g>
+            </svg>
+            <p class="caption"><strong>Proceso:</strong> Identidad visual &rarr; flujo operativo &rarr; mobiliario a medida &rarr; iluminación y cohesión de empaque.</p>
+          </div>
+        </div>
+        <footer class="page-footer">
+          <span class="pg-num">010</span>
+          <span class="pg-meta">FourOne Studio 2026</span>
+        </footer>
+      </div>
+
+      <div class="page page--right">
+        <div style="display: flex; flex-direction: column; height: 100%; gap: 0.7cqw;">
+          <div class="grid-2x2">
+            <div class="media-frame">
+              <img src="./assets/media/rato-interior-detail.webp" alt="Detalle de mobiliario a medida en madera" />
+            </div>
+            <div class="media-frame">
+              <img src="./assets/media/rato-carteleria.webp" alt="Cartelería exterior RATO" />
+            </div>
+            <div class="media-frame">
+              <img src="./assets/media/rato-menu.webp" alt="Menú tipográfico RATO" style="object-position: 65% center;" />
+            </div>
+            <div class="media-frame">
+              <img src="./assets/media/rato-packaging.webp" alt="Sistema de empaque RATO" />
+            </div>
+          </div>
+          <p class="caption" style="text-align: right;">Visualizaciones producidas con flujos asistidos por IA.</p>
+        </div>
+        <footer class="page-footer">
+          <span class="pg-title">RATO Café de Especialidad</span>
+          <span class="pg-num">011</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPREAD 06 (012 | 013) — 03 BORDE COSTERO (TESIS) · APERTURA
+         ==================================================================== -->
+    <section class="spread" id="borde-costero" data-pages="012–017" aria-label="Borde Costero Apertura">
+      <div class="page page--left">
+        <div class="opener-left">
+          <h2 class="title-xl">Borde<br />Costero</h2>
+          <div class="project-meta">
+            <strong>Tesis de Grado · FADU–UNL · 2023</strong><br />
+            Río Salado, Llambi Campbell, Santa Fe &middot; c/ A. Peressutti
+          </div>
+          <div class="body-copy opener-copy">
+            <p>Sistema ribereño público resiliente a crecidas sobre el río Salado. Pabellones de madera se elevan sobre columnas de eucalipto por encima de la cota de inundación, conectados por pasarelas livianas que preservan el ecosistema.</p>
+            <p>Cada módulo emplea montaje en seco para acelerar la obra, minimizar el impacto en sitio y facilitar su mantenimiento.</p>
+          </div>
+          <div class="opener-visual">
+            <img src="./assets/enhanced/tesis_exploded_line.png" alt="Axonometría explotada estructural de Borde Costero" />
+          </div>
+        </div>
+        <footer class="page-footer">
+          <span class="pg-num">012</span>
+          <span class="pg-meta">tesis 2023</span>
+        </footer>
+      </div>
+
+      <div class="page page--bleed-right">
+        <img class="hero-full" src="./assets/enhanced/tesis_oculus_v2_a_2x.jpg" alt="Abertura circular de la cubierta de Borde Costero sobre el árbol del patio, con una mujer de espaldas sentada en la plataforma de madera" />
+        <footer class="page-footer">
+          <span class="pg-title">Borde Costero</span>
+          <span class="pg-num">013</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPREAD 07 (014 | 015) — 03 BORDE COSTERO · PLANOS, CORTES Y DETALLE
+         ==================================================================== -->
+    <section class="spread" id="borde-costero-tech" data-pages="014–015" aria-label="Borde Costero Planos Técnicos">
+      <div class="page page--left">
+        <div style="display: flex; flex-direction: column; height: 100%; gap: 0.8cqw;">
+          <div class="media-frame media-frame--contain" style="flex: 1; min-height: 0;">
+            <img src="./assets/enhanced/tesis_siteplan_clean.png" alt="Plan maestro de conjunto Borde Costero" />
+          </div>
+          <div class="legend-strip">
+            <span class="legend-item"><strong>01</strong> Pabellón de Acceso</span>
+            <span class="legend-item"><strong>02</strong> Pasarela Ribereña Elevada</span>
+            <span class="legend-item"><strong>03</strong> Torre Mirador</span>
+            <span class="legend-item"><strong>04</strong> Cabañas y Muelle de Kayaks</span>
+            <span class="legend-item"><strong>+2,40m</strong> Cota de Crecida</span>
+          </div>
+        </div>
+        <footer class="page-footer">
+          <span class="pg-num">014</span>
+          <span class="pg-meta">tesis 2023</span>
+        </footer>
+      </div>
+
+      <div class="page page--right">
+        <div style="display: flex; flex-direction: column; height: 100%; gap: 1.0cqw;">
+          <div style="flex: 0.82; min-height: 0; display: flex; flex-direction: column; gap: 0.3cqw;">
+            <div class="media-frame media-frame--contain" style="flex: 1; min-height: 0;">
+              <img src="./assets/enhanced/tesis_sections_clean.png" alt="Cortes transversal y longitudinal de Borde Costero" />
+            </div>
+            <p class="caption"><strong>Cortes Transversal y Longitudinal</strong> &middot; Ventilación cruzada pasiva y resguardo ante crecidas.</p>
+          </div>
+
+          <div class="tesis-detail-split" style="flex: 1.18; padding-top: 0.8cqw; border-top: 1px solid var(--hairline);">
+            <div class="media-frame media-frame--contain">
+              <img src="./assets/enhanced/tesis_detail_hires.png" alt="Corte constructivo detalle escala 1:20" />
+            </div>
+            <div class="callout-table">
+              <span class="eyebrow" style="margin-bottom: 0.2cqw;">Detalle Constructivo 1:20</span>
+              <div class="callout-row">
+                <div class="callout-text"><strong>Cubierta</strong>Panel de poliuretano 50mm con chapa galvanizada negra, membrana y entablonado de eucalipto sobre vigas de madera laminada</div>
+              </div>
+              <div class="callout-row">
+                <div class="callout-text"><strong>Cerramiento</strong>Entablonado de eucalipto, bastidor de madera 2&times;4, aislación EPS 100mm, OSB y placa de yeso</div>
+              </div>
+              <div class="callout-row">
+                <div class="callout-text"><strong>Piso Elevado</strong>Piso flotante sobre OSB 18mm, aislación EPS 100mm y tirantes de madera laminada</div>
+              </div>
+              <div class="callout-row">
+                <div class="callout-text"><strong>Fundación</strong>Columnas redondas de eucalipto de 25cm sobre bases de hormigón con piedra</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="page-footer">
+          <span class="pg-title">Borde Costero</span>
+          <span class="pg-num">015</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPREAD 08 (016 | 017) — 03 BORDE COSTERO · ATMÓSFERA ESPACIAL
+         ==================================================================== -->
+    <section class="spread" id="borde-costero-views" data-pages="016–017" aria-label="Borde Costero Atmósfera Espacial">
+      <div class="page page--bleed-left">
+        <img class="hero-full" src="./assets/enhanced/tesis_cabins_fullpage.jpg" alt="Cabañas elevadas sobre el humedal" style="object-position: center bottom;" />
+        <footer class="page-footer">
+          <span class="pg-num">016</span>
+          <span class="pg-meta">tesis 2023</span>
+        </footer>
+      </div>
+
+      <div class="page page--right">
+        <div class="stack-2 stack-2--costero">
+          <div class="media-frame">
+            <img src="./assets/enhanced/tesis_tower_nb3_2x.jpg" alt="Torre mirador en madera de Borde Costero" style="object-position: center 38%;" />
+          </div>
+          <div class="media-frame">
+            <img src="./assets/enhanced/tesis_riverfront_nb3_2x.jpg" alt="Aproximación ribereña a Borde Costero" style="object-position: center 56%;" />
+          </div>
+        </div>
+        <footer class="page-footer">
+          <span class="pg-title">Borde Costero</span>
+          <span class="pg-num">017</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPREAD 09 (018 | 019) — 04 CEID CENTRO DE INNOVACIÓN · APERTURA
+         ==================================================================== -->
+    <section class="spread" id="ceid" data-pages="018–021" aria-label="CEID Centro de Innovación Apertura">
+      <div class="page page--left">
+        <div class="opener-left">
+          <h2 class="title-lg">CEID<br />Centro de Innovación</h2>
+          <div class="project-meta">
+            <strong>Concurso Nacional · Mención Honorífica</strong><br />
+            CAPSF / FADU–UNL &middot; Santa Fe &middot; 2021
+          </div>
+          <div class="body-copy opener-copy">
+            <p>Concebido como incubadora cívica abierta para el diseño y la construcción, el edificio combina una grilla estructural flexible de grandes luces con una envolvente continua de parasoles pasivos.</p>
+            <p>Una rampa verde escalonada eleva el recorrido público hacia la terraza, integrando campus y taller. <a class="link-subtle" href="https://d1.capsf.ar/blog/2021/08/31/fallo-del-concurso2021/" target="_blank" rel="noopener noreferrer">Fallo Oficial del Jurado &nearr;</a></p>
+          </div>
+          <div class="opener-visual">
+            <img class="blend-multiply" src="./assets/enhanced/iso_ceid.jpg" alt="Croquis axonométrico lineal del CEID Centro de Innovación" />
+          </div>
+        </div>
+        <footer class="page-footer">
+          <span class="pg-num">018</span>
+          <span class="pg-meta">concurso 2021</span>
+        </footer>
+      </div>
+
+      <div class="page page--bleed-right">
+        <img class="hero-full" src="./assets/media/ceid-facade-ai.jpg" alt="Perspectiva principal de fachada cívica del CEID" style="object-position: 0% center;" />
+        <footer class="page-footer">
+          <span class="pg-title">CEID Centro de Innovación</span>
+          <span class="pg-num">019</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPREAD 10 (020 | 021) — 04 CEID · VISTAS PANORÁMICAS
+         ==================================================================== -->
+    <section class="spread" id="ceid-views" data-pages="020–021" aria-label="CEID Vistas Panorámicas">
+      <div class="page page--left" style="gap: 0.75cqw;">
+        <div class="media-frame" style="flex: 1; min-height: 0;">
+          <img src="./assets/media/ceid-corner-ai.jpg" alt="Perspectiva al atardecer del CEID mostrando parasoles horizontales" />
+        </div>
+        <p class="caption"><strong>Tectónica de Fachada</strong> &middot; Parasoles horizontales profundos modulan la luz natural en laboratorios de fabricación y salas expositivas hacia el parque universitario.</p>
+        <footer class="page-footer">
+          <span class="pg-num">020</span>
+          <span class="pg-meta">concurso 2021</span>
+        </footer>
+      </div>
+
+      <div class="page page--right" style="gap: 0.75cqw;">
+        <div class="media-frame" style="flex: 1; min-height: 0;">
+          <img src="./assets/enhanced/ceid_ramp_nolamp.jpg" alt="Aproximación por rampa verde paisajística del CEID" style="object-position: 35% center;" />
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 1cqw;">
+          <p class="caption"><strong>Rampa Pública</strong> &middot; Pendiente verde accesible desde la plaza hacia el mirador superior.</p>
+          <p class="caption" style="white-space: nowrap;"><strong>Rol:</strong> Diseño Arquitectónico &middot; Visualización 3D &middot; Trabajo en Equipo</p>
+        </div>
+        <footer class="page-footer">
+          <span class="pg-title">CEID Centro de Innovación</span>
+          <span class="pg-num">021</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPREAD 11 (022 | 023) — 05 ALMACENES RIPAMONTI · APERTURA
+         ==================================================================== -->
+    <section class="spread" id="ripamonti" data-pages="022–025" aria-label="Almacenes Ripamonti Apertura">
+      <div class="page page--left">
+        <div class="opener-left">
+          <h2 class="title-xl">Almacenes<br />Ripamonti</h2>
+          <div class="project-meta">
+            <strong>Concurso Provincial · Rehabilitación Patrimonial</strong><br />
+            Rafaela, Santa Fe &middot; Refuncionalización y Centro Cultural
+          </div>
+          <div class="body-copy opener-copy">
+            <p>Refuncionalización de la histórica tienda en esquina de Rafaela como polo cívico y cultural contemporáneo. La intervención conserva la envolvente neoclásica de mampostería e inserta un volumen liviano en acero y vidrio.</p>
+            <p>Un atrio central iluminado naturalmente reabre la manzana al peatón y pone en valor la estructura original.</p>
+          </div>
+          <div class="opener-visual">
+            <img class="blend-multiply" src="./assets/enhanced/iso_ripamonti_nb3.jpg" alt="Axonometría de intervención patrimonial Almacenes Ripamonti" />
+          </div>
+        </div>
+        <footer class="page-footer">
+          <span class="pg-num">022</span>
+          <span class="pg-meta">concurso</span>
+        </footer>
+      </div>
+
+      <div class="page page--bleed-right">
+        <img class="hero-full" src="./assets/media/ripamonti-corner-ai.jpg" alt="Perspectiva histórica en esquina de Almacenes Ripamonti" />
+        <footer class="page-footer">
+          <span class="pg-title">Almacenes Ripamonti</span>
+          <span class="pg-num">023</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPREAD 12 (024 | 025) — 05 ALMACENES RIPAMONTI · DOCUMENTACIÓN ORTOGONAL
+         ==================================================================== -->
+    <section class="spread" id="ripamonti-tech" data-pages="024–025" aria-label="Almacenes Ripamonti Planimetría">
+      <div class="page page--left">
+        <div style="display: flex; flex-direction: column; height: 100%; gap: 0.85cqw;">
+          <div class="ripamonti-plans-top">
+            <div style="display: flex; flex-direction: column; gap: 0.28cqw; min-height: 0;">
+              <div class="media-frame media-frame--contain" style="flex: 1; min-height: 0;">
+                <img src="./assets/enhanced/ripamonti_plan1_clean.png" alt="Planta baja Almacenes Ripamonti" />
+              </div>
+              <p class="caption"><strong>Planta Baja</strong> &middot; Recova pública y salón cultural</p>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0.28cqw; min-height: 0;">
+              <div class="media-frame media-frame--contain" style="flex: 1; min-height: 0;">
+                <img src="./assets/enhanced/ripamonti_plan2_clean.png" alt="Planta alta Almacenes Ripamonti" />
+              </div>
+              <p class="caption"><strong>Planta Alta</strong> &middot; Galerías y vacío central</p>
+            </div>
+          </div>
+
+          <div class="ripamonti-elev-bottom">
+            <div class="media-frame media-frame--contain" style="flex: 1; min-height: 0; padding: 0 0.6cqw;">
+              <img src="./assets/enhanced/ripamonti_elev_south_clean.png" alt="Vista sur Almacenes Ripamonti" />
+            </div>
+            <p class="caption"><strong>Vista Sur</strong> &middot; Ritmo patrimonial restaurado con remate contemporáneo retraído.</p>
+          </div>
+        </div>
+        <footer class="page-footer">
+          <span class="pg-num">024</span>
+          <span class="pg-meta">concurso</span>
+        </footer>
+      </div>
+
+      <div class="page page--right">
+        <div class="ripamonti-right-stack">
+          <div class="ripamonti-sec-box">
+            <div class="media-frame media-frame--contain" style="flex: 1; min-height: 0;">
+              <img src="./assets/enhanced/ripamonti_sec_a_clean.png" alt="Corte longitudinal A–A Almacenes Ripamonti" />
+            </div>
+            <p class="caption"><strong>Corte A–A</strong> &middot; Inserción del atrio iluminado</p>
+          </div>
+          <div class="ripamonti-sec-box">
+            <div class="media-frame media-frame--contain" style="flex: 1; min-height: 0;">
+              <img src="./assets/enhanced/ripamonti_sec_b_clean.png" alt="Corte transversal B–B Almacenes Ripamonti" />
+            </div>
+            <p class="caption"><strong>Corte B–B</strong> &middot; Nueva estructura dentro de la cáscara histórica</p>
+          </div>
+          <div class="ripamonti-render-box">
+            <div class="media-frame" style="flex: 1; min-height: 0;">
+              <img src="./assets/media/ripamonti-facade-ai.jpg" alt="Visualización frente a plaza de Almacenes Ripamonti" />
+            </div>
+            <p class="caption"><strong>Frente a Plaza</strong> &middot; Transparencia activa en planta baja y presencia urbana nocturna.</p>
+          </div>
+        </div>
+        <footer class="page-footer">
+          <span class="pg-title">Almacenes Ripamonti</span>
+          <span class="pg-num">025</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPREAD 13 (026 | 027) — 06 PLAZA TRES CULTURAS · CONCURSO URBANO
+         ==================================================================== -->
+    <section class="spread" id="plaza-tres-culturas" data-pages="026–027" aria-label="Plaza Tres Culturas Concurso Urbano">
+      <div class="page page--left">
+        <div class="plaza-left-layout">
+          <div class="plaza-top-grid">
+            <div style="display: flex; flex-direction: column;">
+              <h2 class="title-lg">Plaza Tres<br />Culturas</h2>
+              <div class="project-meta">
+                <strong>Concurso Urbano · Santa Fe · 2022</strong><br />
+                &ldquo;Abrir puertas al río&rdquo;
+              </div>
+              <div class="body-copy" style="margin-top: 1.0cqw;">
+                <p>Estrategia de paisaje urbano que vuelve a coser el casco histórico de Santa Fe con su ribera. Al eliminar barreras vehiculares y consolidar corredores arbolados, la plaza se transforma en un paseo sombreado continuo.</p>
+                <p>Jardines de lluvia permeables, terrazas anfiteatro y pabellones cívicos enmarcan las visuales al agua para el encuentro comunitario.</p>
+              </div>
+            </div>
+            <div class="media-frame media-frame--contain">
+              <img src="./assets/enhanced/plaza_masterplan_clean.png" alt="Plan maestro urbano Plaza Tres Culturas" />
+            </div>
+          </div>
+
+          <div class="plaza-sections-strip">
+            <div class="media-frame media-frame--contain" style="flex: 1; min-height: 0;">
+              <img src="./assets/enhanced/plaza_sections_clean.png" alt="Cortes urbanos Plaza Tres Culturas" />
+            </div>
+            <p class="caption"><strong>Cortes Urbanos</strong> &middot; Continuidad peatonal desde el centro histórico hasta el borde costero.</p>
+          </div>
+        </div>
+        <footer class="page-footer">
+          <span class="pg-num">026</span>
+          <span class="pg-meta">concurso 2022</span>
+        </footer>
+      </div>
+
+      <div class="page page--right">
+        <div class="stack-hero-pair">
+          <div class="stack-hero-pair__top media-frame">
+            <img src="./assets/enhanced/plaza_aerial_nb3_2x.jpg" alt="Vista aérea Plaza Tres Culturas" />
+          </div>
+          <div class="stack-hero-pair__bottom">
+            <div class="media-frame">
+              <img src="./assets/enhanced/plaza_render1_nb3.jpg" alt="Paseo cívico arbolado Plaza Tres Culturas" />
+            </div>
+            <div class="media-frame">
+              <img src="./assets/enhanced/plaza_render2_nb3.jpg" alt="Terraza de encuentro hacia el río" />
+            </div>
+          </div>
+        </div>
+        <footer class="page-footer">
+          <span class="pg-title">Plaza Tres Culturas</span>
+          <span class="pg-num">027</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPREAD 14 (028 | 029) — 07 VISUALIZACIONES GRUN · BARCELONA
+         ==================================================================== -->
+    <section class="spread" id="grun" data-pages="028–031" aria-label="Visualizaciones Grun Barcelona">
+      <div class="page page--left">
+        <div class="grun-left-layout">
+          <div>
+            <h2 class="title-lg">Visualizaciones<br />Grun</h2>
+            <div class="project-meta">
+              <strong>Barcelona, España · Feb 2022 – Feb 2023</strong> &middot; Publicado en <em>La Vanguardia</em>
+            </div>
+            <div class="body-copy body-copy--narrow" style="margin-top: 0.85cqw;">
+              <p>Diseñador y Visualizador 3D remoto a cargo de la representación arquitectónica de reformas residenciales y comerciales de mediana y gran escala en Barcelona, incluyendo edificios históricos con bóveda catalana. Producción integral de modelos 3D e imágenes para aprobaciones y prensa.</p>
+            </div>
+          </div>
+          <div class="grun-left-hero">
+            <div class="media-frame" style="flex: 1; min-height: 0;">
+              <img src="./assets/enhanced/grun_loft_master.jpg" alt="Visualización de reforma en planta abierta en Barcelona" />
+            </div>
+            <p class="caption"><strong>Reforma en Planta Abierta</strong> &middot; Estar, comedor y cocina integrados, con mural gráfico e iluminación lineal.</p>
+          </div>
+        </div>
+        <footer class="page-footer">
+          <span class="pg-num">028</span>
+          <span class="pg-meta">Barcelona 2022–2023</span>
+        </footer>
+      </div>
+
+      <div class="page page--right">
+        <div class="grid-2x2">
+          <div class="media-frame">
+            <img src="./assets/enhanced/grun_p029_office_1600.jpg" srcset="./assets/enhanced/grun_p029_office_360.jpg 360w, ./assets/enhanced/grun_p029_office_480.jpg 480w, ./assets/enhanced/grun_p029_office_540.jpg 540w, ./assets/enhanced/grun_p029_office_640.jpg 640w, ./assets/enhanced/grun_p029_office_810.jpg 810w, ./assets/enhanced/grun_p029_office_1080.jpg 1080w, ./assets/enhanced/grun_p029_office_1600.jpg 1600w" sizes="(min-width: 1440px) 405px, 28vw" alt="Visualización de oficinas comerciales Grun" />
+          </div>
+          <div class="media-frame">
+            <img src="./assets/enhanced/grun_p029_lounge_1600.jpg" srcset="./assets/enhanced/grun_p029_lounge_360.jpg 360w, ./assets/enhanced/grun_p029_lounge_480.jpg 480w, ./assets/enhanced/grun_p029_lounge_540.jpg 540w, ./assets/enhanced/grun_p029_lounge_640.jpg 640w, ./assets/enhanced/grun_p029_lounge_810.jpg 810w, ./assets/enhanced/grun_p029_lounge_1080.jpg 1080w, ./assets/enhanced/grun_p029_lounge_1600.jpg 1600w" sizes="(min-width: 1440px) 405px, 28vw" alt="Visualización de estar residencial Grun" />
+          </div>
+          <div class="media-frame">
+            <img src="./assets/enhanced/grun_p029_dining_1600.jpg" srcset="./assets/enhanced/grun_p029_dining_360.jpg 360w, ./assets/enhanced/grun_p029_dining_480.jpg 480w, ./assets/enhanced/grun_p029_dining_540.jpg 540w, ./assets/enhanced/grun_p029_dining_640.jpg 640w, ./assets/enhanced/grun_p029_dining_810.jpg 810w, ./assets/enhanced/grun_p029_dining_1080.jpg 1080w, ./assets/enhanced/grun_p029_dining_1600.jpg 1600w" sizes="(min-width: 1440px) 405px, 28vw" alt="Visualización de comedor Grun" />
+          </div>
+          <div class="media-frame">
+            <img src="./assets/enhanced/grun_p029_living_1600.jpg" srcset="./assets/enhanced/grun_p029_living_360.jpg 360w, ./assets/enhanced/grun_p029_living_480.jpg 480w, ./assets/enhanced/grun_p029_living_540.jpg 540w, ./assets/enhanced/grun_p029_living_640.jpg 640w, ./assets/enhanced/grun_p029_living_810.jpg 810w, ./assets/enhanced/grun_p029_living_1080.jpg 1080w, ./assets/enhanced/grun_p029_living_1600.jpg 1600w" sizes="(min-width: 1440px) 405px, 28vw" alt="Visualización de salón Grun" />
+          </div>
+        </div>
+        <footer class="page-footer">
+          <span class="pg-title">Visualizaciones Grun</span>
+          <span class="pg-num">029</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPREAD 15 (030 | 031) — 07 VISUALIZACIONES GRUN · VISTAS DESTACADAS
+         ==================================================================== -->
+    <section class="spread" id="grun-views" data-pages="030–031" aria-label="Visualizaciones Destacadas Grun">
+      <div class="page page--left" style="gap: 0.75cqw;">
+        <div class="media-frame" style="flex: 1; min-height: 0;">
+          <img src="./assets/media/grun-loft-concrete.jpg" alt="Interior de loft de hormigón visto con piso de terrazo y carpintería en pino claro" style="object-fit: cover; object-position: center 55%;" />
+        </div>
+        <p class="caption"><strong>Loft de Hormigón</strong> &middot; Techo de hormigón visto, piso de terrazo, carpintería en pino claro y cortina de lino modulando la luz natural.</p>
+        <footer class="page-footer">
+          <span class="pg-num">030</span>
+          <span class="pg-meta">Barcelona 2022–2023</span>
+        </footer>
+      </div>
+
+      <div class="page page--right" style="gap: 0.75cqw;">
+        <div class="media-frame" style="flex: 1; min-height: 0;">
+          <img src="./assets/media/grun-atrium-study.jpg" alt="Atrio de estudio en doble altura con casetonado acústico de madera perforada" style="object-fit: cover; object-position: center 48%;" />
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 1cqw;">
+          <p class="caption"><strong>Atrio de Estudio al Patio</strong> &middot; Estructura en doble altura de hormigón con casetonado acústico de madera perforada y frente vidriado.</p>
+          <p class="caption" style="white-space: nowrap;"><strong>Rol:</strong> Modelado 3D y Visualización &middot; Grun</p>
+        </div>
+        <footer class="page-footer">
+          <span class="pg-title">Visualizaciones Grun</span>
+          <span class="pg-num">031</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPREAD 16 (032 | 033) — 08 SISTEMAS IA, PRODUCCIÓN Y CONTACTO
+         ==================================================================== -->
+    <section class="spread" id="ai-systems" data-pages="032–033" aria-label="Sistemas IA, Ingeniería de Producción y Contacto">
+      <div class="page page--left">
+        <div class="opener-left">
+          <h2 class="title-lg">Sistemas IA<br />y Producción</h2>
+          <div class="project-meta">
+            <strong>Herramientas Propias · Automatización · 2024–2026</strong>
+          </div>
+
+          <div class="systems-list">
+            <div>
+              <div class="sys-item__title">Blender + Python + MCP</div>
+              <div class="sys-item__desc">Control de escenas por lenguaje natural para generar y editar geometría, materiales y luz directo en Blender vía MCP.</div>
+            </div>
+            <div>
+              <div class="sys-item__title">Asistente IA de Escritorio</div>
+              <div class="sys-item__desc">Herramienta personal diaria activada con atajo de dos teclas para consultas sobre pantalla y tareas autónomas en segundo plano.</div>
+            </div>
+            <div>
+              <div class="sys-item__title">Automatización Razzari</div>
+              <div class="sys-item__desc">Scripts en Python (Ene – Oct 2024) que redujeron la carga clínica de 1–2 min a 2–5 s (~97% más rápido).</div>
+            </div>
+          </div>
+
+          <div class="systems-diagram">
+            <img src="./assets/svg/ai_systems_es.svg" alt="Diagrama de arquitectura de sistemas IA: Blender MCP y Asistente de Escritorio" />
+          </div>
+        </div>
+        <footer class="page-footer">
+          <span class="pg-num">032</span>
+          <span class="pg-meta">Sistemas 2024–2026</span>
+        </footer>
+      </div>
+
+      <div class="page page--right">
+        <div class="jl-right-layout">
+          <div class="jl-header-row">
+            <div>
+              <span class="eyebrow">Ingeniería de Producción</span>
+              <h3 class="title-md" style="margin-top: 0.25cqw;">JL Closets · Flujo Remoto</h3>
+              <p class="caption" style="margin-top: 0.2cqw;">Oct 2024 – Sep 2026 &middot; Sur de Florida, EE. UU. (Remoto)</p>
+            </div>
+            <div class="jl-kpis">
+              <div>
+                <div class="jl-kpi__val">5–6</div>
+                <div class="jl-kpi__lbl">Ingenieros</div>
+              </div>
+              <div>
+                <div class="jl-kpi__val">20–30</div>
+                <div class="jl-kpi__lbl">Obras / Mes</div>
+              </div>
+              <div>
+                <div class="jl-kpi__val">KCD &rarr; CNC</div>
+                <div class="jl-kpi__lbl">Flujo Total</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="jl-diagrams-grid">
+            <div class="jl-diagram-card">
+              <div class="jl-diagram-card__img">
+                <img class="jl-iso" src="./assets/enhanced/iso_millwork_grey.svg" alt="Axonometría de vestidor a medida" />
+              </div>
+              <p class="caption"><strong>Mobiliario a Medida</strong> &middot; Cascos de 18mm y herrajes sistema 32mm.</p>
+            </div>
+            <div class="jl-diagram-card">
+              <div class="jl-diagram-card__img">
+                <img class="jl-iso" src="./assets/enhanced/cnc_nesting_es_clean.svg" alt="Hoja de nesting optimizado para CNC" />
+              </div>
+              <p class="caption"><strong>Hoja de Nesting CNC</strong> &middot; Optimización de placas y exportación de despiece.</p>
+            </div>
+          </div>
+
+          <div class="closing-contact">
+            <div>
+              <div class="closing-contact__title">Contacto</div>
+              <div class="closing-contact__sub">Joaquín Nalivaiko &middot; Buenos Aires &middot; Disponible Remoto (EE. UU. / UE)</div>
+            </div>
+            <div class="closing-contact__links">
+              <a href="mailto:nalivaikojoaquin@gmail.com">nalivaikojoaquin@gmail.com</a>
+              <a href="tel:+5493454118875">+54 9 345 411-8875</a>
+              <a href="https://linkedin.com/in/nalivaiko" target="_blank" rel="noopener noreferrer">linkedin.com/in/nalivaiko</a>
+              <a href="https://fouronestudio.com" target="_blank" rel="noopener noreferrer">fouronestudio.com</a>
+              <a href="./cv-es.html">Curriculum Vitae &rarr;</a>
+            </div>
+          </div>
+        </div>
+        <footer class="page-footer">
+          <span class="pg-title">Sistemas IA y Producción</span>
+          <span class="pg-num">033</span>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="./script.js"></script>
+  <script src="./book-engine.js"></script>
+</body>
+</html>
